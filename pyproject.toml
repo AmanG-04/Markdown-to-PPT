@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "md2ppt"
+version = "0.1.0"
+description = "Hybrid Markdown to PowerPoint converter with optional LLM planning for the hackathon brief"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "python-pptx>=0.6.23",
+  "markdown-it-py>=3.0.0",
+  "matplotlib>=3.8.0",
+  "pandas>=2.0.0",
+  "markitdown>=0.1.0",
+  "pydantic>=2.0.0",
+  "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+md2ppt = "md2ppt.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
